@@ -914,9 +914,17 @@ async function loadEvents() {
     list.innerHTML = '';
     events.forEach((e) => {
         const d = parseLocalDate(e.date);
+        if (!d) return;
         const card = document.createElement('article');
         card.className = 'event-card';
-        const link = /^https:\/\//.test(e.link || '') ? `<a class="event-link" href="${escapeHTML(e.link)}" target="_blank" rel="noopener">Details &rarr;</a>` : '';
+        const extraLinks = Array.isArray(e.links) ? e.links : [];
+        const links = extraLinks.filter((l) => l && l.label && /^https:\/\//.test(l.url || ''));
+        if (!links.length && /^https:\/\//.test(e.link || '')) {
+            links.push({ label: 'Details', url: e.link });
+        }
+        const linkHtml = links.length
+            ? `<div class="event-links">${links.map((l) => `<a class="event-link" href="${escapeHTML(l.url)}" target="_blank" rel="noopener">${escapeHTML(l.label)} &rarr;</a>`).join('')}</div>`
+            : '';
         card.innerHTML = `
             <div class="event-date" aria-hidden="true">
                 <span>${d.toLocaleDateString('en-US', { month: 'short' })}</span>
@@ -926,7 +934,44 @@ async function loadEvents() {
                 <h4>${escapeHTML(e.title)}</h4>
                 <p class="event-meta">${[fmtLongDate(e.date), e.time, e.place].filter(Boolean).map(escapeHTML).join(' &middot; ')}</p>
                 ${e.details ? `<p>${escapeHTML(e.details)}</p>` : ''}
-                ${link}
+                ${linkHtml}
+            </div>`;
+        list.appendChild(card);
+    });
+    section.hidden = false;
+}
+
+
+// ---------- Little Lion Instagram updates ----------
+// assets/little-lion-updates.json:
+// [{"date":"YYYY-MM-DD","title":"...","summary":"...","link":"https://...","type":"reel"|"post","id":"<shortcode>"}]
+// date, title, and link are required. summary, type, and id are optional.
+// link is the unique key when adding a new post; id (the Instagram shortcode)
+// can be used as well. Newest first; this loader also sorts by date.
+async function loadLittleLionUpdates() {
+    const section = document.getElementById('ll-updates');
+    const list = document.getElementById('ll-updates-list');
+    if (!section || !list) return;
+    const items = (await fetchJSONList('assets/little-lion-updates.json'))
+        .filter((u) => u.date && u.title && /^https:\/\//.test(u.link || '') && parseLocalDate(u.date))
+        .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+    if (!items.length) return;
+    list.innerHTML = '';
+    items.forEach((u) => {
+        const d = parseLocalDate(u.date);
+        const card = document.createElement('article');
+        card.className = 'event-card';
+        const label = u.type === 'reel' ? 'See the reel' : u.type === 'post' ? 'See the post' : 'See the update';
+        card.innerHTML = `
+            <div class="event-date" aria-hidden="true">
+                <span>${d.toLocaleDateString('en-US', { month: 'short' })}</span>
+                <strong>${d.getDate()}</strong>
+            </div>
+            <div class="event-info">
+                <h4>${escapeHTML(u.title)}</h4>
+                <p class="event-meta">${escapeHTML(fmtLongDate(u.date))}</p>
+                ${u.summary ? `<p>${escapeHTML(u.summary)}</p>` : ''}
+                <a class="event-link" href="${escapeHTML(u.link)}" target="_blank" rel="noopener">${label} &rarr;</a>
             </div>`;
         list.appendChild(card);
     });
@@ -1715,6 +1760,7 @@ function buildFloatingBackground() {
     setupJSONForm('act-form', '/api/act', ['act', 'place', 'name'],
         'Thank you for being lion-hearted. Your act will appear here after a quick look.');
     loadEvents();
+    loadLittleLionUpdates();
     loadCandleNotes();
     loadWhatsNew();
     setupKeepsake();

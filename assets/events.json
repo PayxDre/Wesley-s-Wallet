@@ -13,6 +13,16 @@
     "time": "",
     "place": "West Chester, PA",
     "details": "Little Lion Family is teaming up with Jake's Dragon Foundation for Giving Tuesday (December 1), with the campaign running now through December 12. Donations provide gift cards, gift baskets, and a stuffed dragon or lion for families spending the holidays in the hospital with a sick child. See the post for how to give.",
-    "link": "https://www.instagram.com/jakesdragonfoundation/p/DflCYAxpcWt/"
+    "link": "https://www.instagram.com/jakesdragonfoundation/p/DflCYAxpcWt/",
+    "links": [
+      {
+        "label": "Announcement",
+        "url": "https://www.instagram.com/jakesdragonfoundation/p/DflCYAxpcWt/"
+      },
+      {
+        "label": "Giving Tuesday reel",
+        "url": "https://www.instagram.com/jakesdragonfoundation/reel/DgaB-UwhGpu/"
+      }
+    ]
   }
 ]
