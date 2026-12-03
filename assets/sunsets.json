@@ -125,5 +125,13 @@
     "place": "",
     "name": "Uncle Andrew",
     "title": "Happy Thanksgiving, Wesley! (2026)"
+  },
+  {
+    "file": "2026-12-03-gilbertsville.jpg",
+    "date": "2026-12-03",
+    "place": "Gilbertsville, PA",
+    "name": "Uncle Andrew",
+    "lat": 40.3232,
+    "lon": -75.6081
   }
 ]
