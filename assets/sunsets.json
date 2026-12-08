@@ -133,5 +133,21 @@
     "name": "Uncle Andrew",
     "lat": 40.3232,
     "lon": -75.6081
+  },
+  {
+    "file": "2026-12-07-erwinna.jpg",
+    "date": "2026-12-07",
+    "place": "Our backyard in Erwinna",
+    "name": "Jerry and Lisa Perrine",
+    "lat": 40.5,
+    "lon": -75.07
+  },
+  {
+    "file": "2026-12-07-raleigh.jpg",
+    "date": "2026-12-07",
+    "place": "Raleigh, NC",
+    "name": "Aunt Erica",
+    "lat": 35.78,
+    "lon": -78.64
   }
 ]
