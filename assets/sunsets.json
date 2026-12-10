@@ -149,5 +149,21 @@
     "name": "Aunt Erica",
     "lat": 35.78,
     "lon": -78.64
+  },
+  {
+    "file": "2026-12-09-annapolis.jpg",
+    "date": "2026-12-09",
+    "place": "Annapolis, MD",
+    "name": "Erica Jesien",
+    "lat": 38.98,
+    "lon": -76.49
+  },
+  {
+    "file": "2026-12-09-annapolis-2.jpg",
+    "date": "2026-12-09",
+    "place": "Annapolis, MD",
+    "name": "Erica Jesien",
+    "lat": 38.98,
+    "lon": -76.49
   }
 ]
