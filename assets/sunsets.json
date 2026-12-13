@@ -179,5 +179,13 @@
     "date": "2026-12-12",
     "place": "Penn Oaks",
     "name": "Gigi & Pops"
+  },
+  {
+    "file": "2026-12-13-erwinna.jpg",
+    "date": "2026-12-13",
+    "place": "Erwinna, PA",
+    "name": "Hi buddy. Love, Andrew",
+    "lat": 40.5,
+    "lon": -75.07
   }
 ]
