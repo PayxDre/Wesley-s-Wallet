@@ -187,5 +187,13 @@
     "name": "Hi buddy. Love, Andrew",
     "lat": 40.5,
     "lon": -75.07
+  },
+  {
+    "file": "2026-12-13-west-chester.jpg",
+    "date": "2026-12-13",
+    "place": "West Chester, PA",
+    "name": "Gigi & Pops",
+    "lat": 39.9607,
+    "lon": -75.6055
   }
 ]
