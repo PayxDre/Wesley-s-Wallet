@@ -195,5 +195,27 @@
     "name": "Gigi & Pops",
     "lat": 39.9607,
     "lon": -75.6055
+  },
+  {
+    "file": "2026-12-13-creamery-lane.jpg",
+    "date": "2026-12-13",
+    "place": "Creamery Lane",
+    "name": "Gigi & Pops"
+  },
+  {
+    "file": "2026-12-13-west-chester-2.jpg",
+    "date": "2026-12-13",
+    "place": "West Chester, PA",
+    "name": "Gigi & Pops",
+    "lat": 39.9607,
+    "lon": -75.6055
+  },
+  {
+    "file": "2026-12-13-rustin-high-school.jpg",
+    "date": "2026-12-13",
+    "place": "Rustin High School",
+    "name": "Pops & Gigi",
+    "lat": 39.938,
+    "lon": -75.5539
   }
 ]
