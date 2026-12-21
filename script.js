@@ -297,14 +297,32 @@ function placeGallery(grid, items, n) {
 
 let galleryOrder = [];
 
+// Short clips play by themselves on the wall. Bigger videos wait for a tap,
+// so nobody downloads them on cell data just by scrolling past.
+const AUTOPLAY_MAX_BYTES = 5 * 1024 * 1024;
+const clipSizes = new Map();
+function isShortClip(video) {
+    if (!clipSizes.has(video.src)) {
+        clipSizes.set(video.src, fetch(video.src, { method: 'HEAD' })
+            .then((res) => {
+                const size = Number(res.headers.get('content-length'));
+                return res.ok && size > 0 && size <= AUTOPLAY_MAX_BYTES;
+            })
+            .catch(() => false));
+    }
+    return clipSizes.get(video.src);
+}
+
 let videoTileObserver = null;
 function watchVideoTile(video) {
     if (!('IntersectionObserver' in window)) { video.autoplay = true; return; }
     if (!videoTileObserver) {
         videoTileObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) entry.target.play().catch(() => {});
-                else entry.target.pause();
+                const v = entry.target;
+                if (!entry.isIntersecting) { v.dataset.onscreen = ''; v.pause(); return; }
+                v.dataset.onscreen = '1';
+                isShortClip(v).then((ok) => { if (ok && v.dataset.onscreen) v.play().catch(() => {}); });
             });
         }, { rootMargin: '200px 0px' });
     }
@@ -822,6 +840,22 @@ function setupJSONForm(formId, url, fields, successText) {
     });
 }
 
+// Long lists show the first few items, with a button for the rest.
+function collapseList(list, visible, moreText) {
+    const extra = [...list.children].slice(visible);
+    if (!extra.length) return;
+    extra.forEach((el) => { el.hidden = true; });
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'show-more';
+    btn.textContent = moreText(extra.length);
+    btn.addEventListener('click', () => {
+        extra.forEach((el) => { el.hidden = false; });
+        btn.remove();
+    });
+    list.after(btn);
+}
+
 // ---------- Lion-hearted acts ----------
 async function loadActs() {
     const list = document.getElementById('acts-list');
@@ -854,8 +888,7 @@ async function loadCandleNotes() {
     if (!box) return;
     const notes = (await fetchJSONList('assets/candles.json'))
         .filter((n) => n && n.message)
-        .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-        .slice(0, 6);
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     if (!notes.length) return;
     box.innerHTML = notes.map((n) => `
         <p class="candle-note-item">
@@ -863,6 +896,7 @@ async function loadCandleNotes() {
             <span>&ldquo;${escapeHTML(n.message)}&rdquo;${n.name ? ` <em>${escapeHTML(n.name)}</em>` : ''}</span>
         </p>`).join('');
     box.hidden = false;
+    collapseList(box, 12, (n) => `Read ${n} more`);
 }
 
 // ---------- What's new (home page) ----------
@@ -975,6 +1009,7 @@ async function loadLittleLionUpdates() {
             </div>`;
         list.appendChild(card);
     });
+    collapseList(list, 3, (n) => `See ${n} earlier updates`);
     section.hidden = false;
 }
 
@@ -1048,7 +1083,8 @@ async function setupKeepsake() {
     if (!book || !yearSel) return;
     document.getElementById('keepsake-print').addEventListener('click', () => window.print());
 
-    const [memories, acts, wild, names] = await Promise.all([
+    const [candles, memories, acts, wild, names] = await Promise.all([
+        fetchJSONList('assets/candles.json'),
         fetchJSONList('assets/memories.json'),
         fetchJSONList('assets/acts.json'),
         loadSunriseItems().catch(() => []),
@@ -1066,6 +1102,7 @@ async function setupKeepsake() {
         const y = yearSel.value;
         const mem = memories.filter((m) => inYear(m.date, y));
         const act = acts.filter((a) => inYear(a.date, y));
+        const cand = candles.filter((c) => c && c.message && inYear(c.date, y));
         const wl = wild.filter((w) => inYear(w.date, y));
         const label = y === 'all' ? 'Everything shared so far' : `The year ${y}`;
         const section = (title, inner) => inner ? `<section class="kb-section"><h3>${title}</h3>${inner}</section>` : '';
@@ -1083,6 +1120,7 @@ async function setupKeepsake() {
             ${section('Wesley in the Wild', wl.length ? `<div class="kb-wild">${wl.map((w) =>
                 `<figure><img src="${thumbPhotoURL(w.file, 600, SUNSET_PATH)}" data-local="${localPhotoURL(w.file, SUNSET_PATH)}" alt="" loading="eager" /><figcaption>${escapeHTML(w.title || w.place || '')}${w.name ? ` &middot; ${escapeHTML(w.name)}` : ''}${w.date ? ` &middot; ${fmtShortDate(w.date)}` : ''}</figcaption></figure>`).join('')}</div>` : '')}
             ${section('Lion-Hearted Acts', act.map((a) => `<blockquote class="kb-quote"><p>${escapeHTML(a.act || '')}</p><cite>${[a.name, a.place, fmtLongDate(a.date)].filter(Boolean).map(escapeHTML).join(', ')}</cite></blockquote>`).join(''))}
+            ${section('Words Left with a Candle', cand.map((c) => `<blockquote class="kb-quote"><p>${escapeHTML(c.message)}</p><cite>${[c.name, fmtLongDate(c.date)].filter(Boolean).map(escapeHTML).join(', ')}</cite></blockquote>`).join(''))}
             <p class="kb-end">For Wesley. Always loved, always remembered.</p>`;
         book.querySelectorAll('img[data-local]').forEach((img) => {
             img.addEventListener('error', () => {
@@ -1735,7 +1773,24 @@ function buildFloatingBackground() {
     document.body.prepend(defs, layer);
 }
 
+// On a phone the menu scrolls sideways: bring the current page's link into
+// view, and fade the edge while there is more to see.
+function setupNavScroll() {
+    const nav = document.querySelector('.site-nav-links');
+    if (!nav) return;
+    const current = nav.querySelector('[aria-current="page"]');
+    if (current) nav.scrollLeft = current.offsetLeft - nav.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+    const update = () => {
+        nav.classList.toggle('more-right', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4);
+        nav.classList.toggle('more-left', nav.scrollLeft > 4);
+    };
+    nav.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+}
+
 (async function init() {
+    setupNavScroll();
     buildFloatingBackground();
     setupWesleyDay();
     setupLightbox();
