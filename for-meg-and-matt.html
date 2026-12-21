@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Meg &amp; Matt</title>
+    <meta name="description" content="Merry Christmas." />
+    <!-- A gift page, reached only by its link. Nothing on the site links here. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <!-- The preview shown when the link is texted: kept simple so it doesn't give the gift away. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="For Meg &amp; Matt" />
+    <meta property="og:description" content="Merry Christmas." />
+    <meta property="og:image" content="https://wesleys-website.com/assets/og-for-meg-and-matt.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://wesleys-website.com/for-meg-and-matt" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { margin: 0; background: #faf7f2; color: #2d2a26; font-family: 'Inter', sans-serif; font-weight: 300; text-align: center; -webkit-font-smoothing: antialiased; }
+        img { display: block; max-width: 100%; height: auto; }
+        h1, h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; margin: 0; }
+        h1 { font-size: clamp(2.9rem, 13vw, 4.4rem); line-height: 1.1; margin: 14px 0 12px; }
+        h2 { font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.2; outline: none; }
+        .eyebrow { margin: 0; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #a27d38; outline: none; }
+        .soft { margin: 0 0 34px; color: #6b655d; font-size: 1.02rem; line-height: 1.65; }
+        .btn { display: inline-block; border: 0; border-radius: 999px; background: #a27d38; color: #fff; padding: 17px 36px; font: 500 0.76rem 'Inter', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+        .btn:hover, .btn:focus-visible { background: #2d2a26; }
+        .cover { min-height: 100vh; min-height: 100svh; padding: 40px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .cover img { width: 170px; margin-bottom: 30px; }
+        .inside { max-width: 620px; margin: 0 auto; padding: 64px 24px 88px; animation: arrive 1.4s ease both; }
+        @keyframes arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .note { margin: 26px 0 56px; padding: 36px 30px; background: #fff; border-radius: 14px; box-shadow: 0 10px 34px rgba(45, 42, 38, 0.09); text-align: left; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 1.32rem; line-height: 1.6; }
+        .note p { margin: 0 0 1em; }
+        .note .sign { margin: 0; font-style: italic; font-size: 1.5rem; color: #a27d38; }
+        .photo { width: 100%; border: 10px solid #fff; box-shadow: 0 14px 36px rgba(45, 42, 38, 0.18); margin-bottom: 72px; }
+        .counts { display: flex; justify-content: center; gap: 28px; margin: 24px 0 26px; font-size: 0.8rem; color: #6b655d; }
+        .counts b { display: block; font: 400 2.2rem/1.1 'Cormorant Garamond', Georgia, serif; color: #a27d38; }
+        .names { list-style: none; margin: 0 0 64px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.35rem; }
+        .lion { width: 96px; margin: 0 auto 16px; }
+        @media (prefers-reduced-motion: reduce) { .inside { animation: none; } }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="cover" id="cover">
+            <img src="assets/lion-plush.png" alt="A stuffed lion" width="340" height="326" />
+            <p class="eyebrow">For Meg &amp; Matt</p>
+            <h1>Merry Christmas</h1>
+            <p class="soft">We made something for you,<br />from everyone who loves Wesley.</p>
+            <button type="button" class="btn" id="open">Open your gift</button>
+        </section>
+
+        <div class="inside" id="inside" hidden>
+            <p class="eyebrow" id="note-heading" tabindex="-1">A note from Andrew</p>
+            <div class="note">
+                <p>Meg and Matt,</p>
+                <p>I've been working on this for a while, and it's been hard to keep it from you.</p>
+                <p>I wanted Wesley to have a place of his own. Somewhere you can go to see his smile, and somewhere Vada, Riley, and Jimmy can go when they're older to know how loved their brother was.</p>
+                <p>Then I asked the people who love him to help. They sent photos, memories, and sunrises and sunsets from everywhere, because that's where so many of us feel him now.</p>
+                <p>There's no right time to look at this, and you don't have to look at it all at once. It's yours now, to add to, change, or just keep.</p>
+                <p>We love you, and we love him. Always and never forget</p>
+                <p class="sign">Andrew</p>
+            </div>
+
+            <img class="photo" src="assets/for-meg-and-matt.jpg" alt="Wesley and the kids together on the couch" />
+
+            <h2>Everyone who loves him helped make this</h2>
+            <div class="counts">
+                <div><b id="n-wild">29</b>moments</div>
+                <div><b id="n-memories">7</b>memories</div>
+                <div><b id="n-candles">9</b>candle notes</div>
+            </div>
+            <ul class="names">
+                <li>Gigi &amp; Pops</li>
+                <li>Erica McGreevy</li>
+                <li>Luke McGreevy</li>
+                <li>Andi McGreevy</li>
+                <li>Trish McGreevy</li>
+                <li>Uncle Timmy</li>
+                <li>Auntie Jen</li>
+                <li>Nat Giuffre</li>
+                <li>Erin Stuhlmiller</li>
+                <li>The Gelsomino Family</li>
+                <li>The Jesien Family</li>
+                <li>Jerry &amp; Lisa Perrine</li>
+                <li>Jim Davis</li>
+                <li>Uncle Andrew</li>
+            </ul>
+
+            <img class="lion" src="assets/lion-plush.png" alt="" width="340" height="326" />
+            <p class="soft">Take your time.<br />It will be here whenever you want it.</p>
+            <a class="btn" href="index.html">Visit Wesley's website</a>
+        </div>
+    </main>
+    <noscript><style>#inside { display: block !important; } #open { display: none; }</style></noscript>
+    <script>
+        document.getElementById('open').addEventListener('click', () => {
+            document.getElementById('cover').hidden = true;
+            document.getElementById('inside').hidden = false;
+            window.scrollTo(0, 0);
+            document.getElementById('note-heading').focus({ preventScroll: true });
+        });
+        // Keep the counts current if more arrives before Christmas.
+        [['n-wild', 'sunsets'], ['n-memories', 'memories'], ['n-candles', 'candles']].forEach(async ([id, file]) => {
+            try {
+                const list = await (await fetch(`assets/${file}.json`, { cache: 'no-cache' })).json();
+                if (Array.isArray(list) && list.length) document.getElementById(id).textContent = list.length;
+            } catch { /* keep the number already on the page */ }
+        });
+    </script>
+</body>
+</html>
