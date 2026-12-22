@@ -919,8 +919,19 @@ async function loadWhatsNew() {
         fetchJSONList('assets/acts.json'),
         fetchJSONList('assets/candles.json'),
     ])).map(recent);
+    // Published photos carry their date at the start of the file name.
+    const media = (await getPhotoNames().catch(() => []))
+        .filter((n) => !POSTER_RX.test(n) && /^\d{4}-\d{2}-\d{2}/.test(n) && n.slice(0, 10) >= cutoff);
+    const videos = media.filter((n) => VIDEO_RX.test(n)).length;
+    const photos = media.length - videos;
     const items = [];
     const add = (href, text) => items.push(`<a href="${href}">${escapeHTML(text)}</a>`);
+    if (media.length) {
+        const parts = [];
+        if (photos) parts.push(`${photos} new ${photos === 1 ? 'photo' : 'photos'}`);
+        if (videos) parts.push(`${videos} new ${videos === 1 ? 'video' : 'videos'}`);
+        add('photos.html', parts.join(' and '));
+    }
     if (memories.length === 1) add('memories.html', memories[0].name ? `A new memory from ${memories[0].name}` : 'A new memory');
     else if (memories.length) add('memories.html', `${memories.length} new memories`);
     if (wild.length === 1) {
