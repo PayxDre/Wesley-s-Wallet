@@ -225,5 +225,13 @@
     "name": "Love, Pops & Gigi",
     "lat": 39.9073,
     "lon": -75.5935
+  },
+  {
+    "file": "2026-12-22-easton.jpg",
+    "date": "2026-12-22",
+    "place": "Easton, Maryland",
+    "name": "Grandad & Grandma",
+    "lat": 38.7745,
+    "lon": -76.0763
   }
 ]
