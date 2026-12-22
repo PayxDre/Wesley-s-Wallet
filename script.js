@@ -297,20 +297,23 @@ function placeGallery(grid, items, n) {
 
 let galleryOrder = [];
 
-// Short clips play by themselves on the wall. Bigger videos wait for a tap,
-// so nobody downloads them on cell data just by scrolling past.
-const AUTOPLAY_MAX_BYTES = 5 * 1024 * 1024;
-const clipSizes = new Map();
+// Short clips play by themselves on the wall. Longer videos wait for a tap,
+// so nobody downloads them on cell data just by scrolling past. The length
+// comes from the start of the file; the host doesn't report file sizes.
+const AUTOPLAY_MAX_SECONDS = 20;
+const clipChecks = new WeakMap();
 function isShortClip(video) {
-    if (!clipSizes.has(video.src)) {
-        clipSizes.set(video.src, fetch(video.src, { method: 'HEAD' })
-            .then((res) => {
-                const size = Number(res.headers.get('content-length'));
-                return res.ok && size > 0 && size <= AUTOPLAY_MAX_BYTES;
-            })
-            .catch(() => false));
+    if (!clipChecks.has(video)) {
+        clipChecks.set(video, new Promise((resolve) => {
+            const decide = () => resolve(video.duration > 0 && video.duration <= AUTOPLAY_MAX_SECONDS);
+            if (video.readyState >= 1) { decide(); return; }
+            video.addEventListener('loadedmetadata', decide, { once: true });
+            video.addEventListener('error', () => resolve(false), { once: true });
+            video.preload = 'metadata';
+            video.load();
+        }));
     }
-    return clipSizes.get(video.src);
+    return clipChecks.get(video);
 }
 
 let videoTileObserver = null;
