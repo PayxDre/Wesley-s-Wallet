@@ -241,5 +241,13 @@
     "name": "Roxana McGreevy",
     "lat": 34.5328,
     "lon": -83.9846
+  },
+  {
+    "file": "2026-12-23-lone-tree.jpg",
+    "date": "2026-12-23",
+    "place": "Lone Tree,CO",
+    "name": "",
+    "lat": 39.5363,
+    "lon": -104.8856
   }
 ]
