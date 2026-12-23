@@ -40,7 +40,7 @@
         .note p { margin: 0 0 1em; }
         .note .sign { margin: 0; font-style: italic; font-size: 1.5rem; color: #a27d38; }
         .photo { width: 100%; border: 10px solid #fff; box-shadow: 0 14px 36px rgba(45, 42, 38, 0.18); margin-bottom: 72px; }
-        .counts { display: flex; justify-content: center; gap: 28px; margin: 24px 0 26px; font-size: 0.8rem; color: #6b655d; }
+        .counts { display: flex; justify-content: center; gap: 14px clamp(14px, 5vw, 32px); margin: 24px 0 26px; font-size: 0.8rem; color: #6b655d; }
         .counts b { display: block; font: 400 2.2rem/1.1 'Cormorant Garamond', Georgia, serif; color: #a27d38; }
         .names { list-style: none; margin: 0 0 64px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.35rem; }
         .lion { width: 96px; margin: 0 auto 16px; }
@@ -73,9 +73,10 @@
 
             <h2>Everyone who loves him helped make this</h2>
             <div class="counts">
-                <div><b id="n-wild">30</b>moments</div>
-                <div><b id="n-memories">7</b>memories</div>
-                <div><b id="n-candles">9</b>candle notes</div>
+                <div><b id="n-photos">91</b>photos</div>
+                <div><b id="n-wild">32</b>moments</div>
+                <div><b id="n-memories">8</b>memories</div>
+                <div><b id="n-candles">10</b>candle notes</div>
             </div>
             <ul class="names">
                 <li>Gigi</li>
@@ -129,6 +130,16 @@
                 if (Array.isArray(list) && list.length) document.getElementById(id).textContent = list.length;
             } catch { /* keep the number already on the page */ }
         });
+        // Same count as the Photos page: pictures only, no video covers.
+        (async () => {
+            try {
+                const res = await fetch('https://api.github.com/repos/PayxDre/Wesley-s-Wallet/contents/assets/photos?ref=claude/memorial-bitcoin-wallet-8wg6q');
+                if (!res.ok) return;
+                const n = (await res.json()).filter((f) => /\.(jpe?g|png|webp|gif)$/i.test(f.name)
+                    && !/-poster\./i.test(f.name) && !/^(main|featured)\./i.test(f.name)).length;
+                if (n) document.getElementById('n-photos').textContent = n;
+            } catch { /* keep the number already on the page */ }
+        })();
     </script>
 </body>
 </html>
