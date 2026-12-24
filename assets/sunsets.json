@@ -249,5 +249,21 @@
     "name": "",
     "lat": 39.5363,
     "lon": -104.8856
+  },
+  {
+    "file": "2026-12-23-longwood-gardens.jpg",
+    "date": "2026-12-23",
+    "place": "Longwood Gardens, Kennett Square, PA",
+    "name": "The Prisuta Family, The Zuk Family, Naya + Sam",
+    "lat": 39.8714,
+    "lon": -75.6748
+  },
+  {
+    "file": "2026-12-23-thornbury-park.jpg",
+    "date": "2026-12-23",
+    "place": "Thornbury Park, Glen Mills, PA",
+    "name": "",
+    "lat": 39.9124,
+    "lon": -75.5261
   }
 ]
