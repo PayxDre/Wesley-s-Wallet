@@ -2863,3 +2863,13 @@ section,
     .footer-links span { display: none; }
     .sunset-pick-text { padding: 12px 20px; font-size: 0.7rem !important; letter-spacing: 0.12em !important; }
 }
+
+/* ---------- Pinned memory ---------- */
+.memory-card.is-pinned {
+    border: 1px solid var(--gold-soft);
+    padding: 34px 32px;
+    margin-bottom: 14px;
+}
+
+.memory-card.is-pinned .memory-author { font-size: 1.5rem; }
+.memory-card.is-pinned .memory-body { font-size: 1.3em; line-height: 1.65; }

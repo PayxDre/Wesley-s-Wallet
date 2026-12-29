@@ -707,17 +707,15 @@ async function loadMemories() {
         return;
     }
 
-    memories.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+    // Newest first, with any memory marked "pinned": true held at the top.
+    memories.sort((a, b) => (b.pinned === true) - (a.pinned === true)
+        || (b.date || '').localeCompare(a.date || ''));
 
     container.innerHTML = '';
     memories.forEach((m) => {
         const card = document.createElement('article');
-        card.className = 'memory-card';
-        const dateStr = m.date
-            ? new Date(m.date).toLocaleDateString('en-US', {
-                  year: 'numeric', month: 'long', day: 'numeric',
-              })
-            : '';
+        card.className = m.pinned === true ? 'memory-card is-pinned' : 'memory-card';
+        const dateStr = fmtLongDate(m.date);
         const bodyHTML = escapeHTML(m.memory || '').replace(/\n/g, '<br />');
         card.innerHTML = `
             <p class="memory-author">${escapeHTML(m.name || '')}</p>

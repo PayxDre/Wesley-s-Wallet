@@ -18,7 +18,7 @@ for the years ahead.
 
 | What people share | Page | Published to |
 | --- | --- | --- |
-| Memories | Memories | `assets/memories.json` |
+| Memories | Memories | `assets/memories.json` (add `"pinned": true` to hold one at the top) |
 | Photos and videos of Wesley | Photos | `assets/photos/` |
 | Wesley in the Wild moments | In the Wild | `assets/sunsets/` + `assets/sunsets.json` (with `lat`/`lon` for the map) |
 | Lion-hearted acts | Kindness | `assets/acts.json` |
